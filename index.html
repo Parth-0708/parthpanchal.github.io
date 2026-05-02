@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parth Panchal — Mechanical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #555;
+    --ink-faint: #999;
+    --bg: #f8f6f1;
+    --surface: #ffffff;
+    --accent: #c84b2f;
+    --accent-light: #f5ede9;
+    --border: #e2ddd6;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(248, 246, 241, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-name { font-family: var(--serif); font-size: 17px; color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* MAIN */
+  main { padding-top: 56px; }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem 2rem 3rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: var(--serif); font-size: clamp(52px, 8vw, 96px);
+    line-height: 1.0; color: var(--ink); margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 17px; color: var(--ink-muted); max-width: 560px;
+    line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-contact {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 100px;
+    border: 1px solid var(--border);
+    font-size: 13px; color: var(--ink-muted); text-decoration: none;
+    background: var(--surface);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: #4caf50; }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; right: 2rem;
+    font-size: 12px; color: var(--ink-faint); letter-spacing: 0.1em;
+    text-transform: uppercase; writing-mode: vertical-rl;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 60px; background: var(--border);
+  }
+
+  /* SECTION */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .section-number { font-size: 11px; color: var(--accent); font-weight: 500; letter-spacing: 0.1em; }
+  .section-title { font-family: var(--serif); font-size: 36px; color: var(--ink); }
+  .section-line { flex: 1; height: 1px; background: var(--border); margin-left: 1rem; }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--accent); }
+  .project-card.wide { grid-column: span 8; }
+  .project-card.narrow { grid-column: span 4; }
+  .project-card.half { grid-column: span 6; }
+  .project-card.full { grid-column: span 12; }
+  .project-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 100px;
+    background: #fef3cd; color: #7a5200;
+    font-size: 11px; font-weight: 500; margin-bottom: 12px;
+  }
+  .project-category {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 8px;
+  }
+  .project-title { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 8px; line-height: 1.2; }
+  .project-org { font-size: 12px; color: var(--ink-faint); margin-bottom: 12px; }
+  .project-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.7; margin-bottom: 1rem; font-weight: 300; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 100px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--ink-muted);
+  }
+  .project-accent {
+    position: absolute; top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: var(--accent-light);
+    border-radius: 0 16px 0 120px;
+    opacity: 0.5;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border-top: 3px solid var(--accent);
+  }
+  .skill-name { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+  .skill-items { font-size: 12px; color: var(--ink-muted); line-height: 1.8; font-weight: 300; }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; margin-bottom: 3rem; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-dot {
+    position: absolute; left: -2.375rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .exp-role { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+  .exp-dates { font-size: 12px; color: var(--ink-faint); padding-top: 4px; }
+  .exp-company { font-size: 13px; color: var(--accent); margin-bottom: 12px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 13px; color: var(--ink-muted); line-height: 1.7;
+    padding: 3px 0 3px 1rem; position: relative; font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 4px;
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .edu-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .edu-year { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; margin-bottom: 8px; }
+  .edu-degree { font-family: var(--serif); font-size: 18px; color: var(--ink); margin-bottom: 6px; line-height: 1.3; }
+  .edu-school { font-size: 13px; color: var(--ink-muted); margin-bottom: 10px; }
+  .edu-courses { font-size: 12px; color: var(--ink-faint); line-height: 1.7; font-weight: 300; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    color: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-title { font-family: var(--serif); font-size: 48px; color: #fff; margin-bottom: 1rem; }
+  .contact-title em { color: var(--accent); font-style: italic; }
+  .contact-subtitle { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-weight: 300; }
+  .contact-btn {
+    display: inline-block; padding: 14px 32px; border-radius: 100px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .contact-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .contact-links { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+  .contact-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .contact-links a:hover { color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 2rem; text-align: center;
+  }
+  footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* DIVIDER */
+  .full-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-desc { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-contact { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .project-card.wide, .project-card.narrow, .project-card.half { grid-column: span 12; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-name { font-size: 48px; }
+    .contact-title { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Parth Panchal</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main>
+<div class="hero">
+  <div class="hero-eyebrow">Mechanical Engineer · Robotics · Automation</div>
+  <h1 class="hero-name">Parth<br><em>Panchal</em></h1>
+  <p class="hero-desc">
+    Building things that move, think, and last — from quadruped robots and autonomous delivery systems to hydraulic industrial machines and aerospace electronics. Based in Brampton, ON.
+  </p>
+  <div class="hero-contact">
+    <span class="pill"><span class="pill-dot"></span>Open to work</span>
+    <a class="pill" href="mailto:parthpanchal5247@gmail.com">parthpanchal5247@gmail.com</a>
+    <a class="pill" href="tel:+14375575247">+1 (437) 557-5247</a>
+    <a class="pill" href="https://linkedin.com/in/parth0508" target="_blank">LinkedIn</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</div>
+
+<hr class="full-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Featured — Quadruped -->
+    <div class="project-card wide">
+      <div class="project-accent"></div>
+      <div class="project-badge">🏆 ROBOFEST 2.0 Winner</div>
+      <div class="project-category">Robotics · Mechanism Design</div>
+      <h3 class="project-title">Quadruped Four-legged Robot</h3>
+      <p class="project-org">BVM Engineering College</p>
+      <p class="project-desc">Engineered a 12-servo quadruped locomotion system from scratch. Designed every mechanical linkage in SolidWorks, performed kinematics analysis, and programmed forward/backward walking, wobble, and 360° turn in Arduino on Raspberry Pi. Won first place at GUJCOST ROBOFEST 2.0 in the Four-Legged Robot Category.</p>
+      <div class="tag-row">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Arduino</span>
+        <span class="tag">Raspberry Pi</span>
+        <span class="tag">Kinematics</span>
+        <span class="tag">Mechanism design</span>
+        <span class="tag">Servo actuation</span>
+      </div>
+    </div>
+
+    <!-- Autonomous Robot -->
+    <div class="project-card narrow">
+      <div class="project-category">Robotics · ROS</div>
+      <h3 class="project-title">Autonomous Delivery Robot</h3>
+      <p class="project-org">BVM Engineering College</p>
+      <p class="project-desc">Full lifecycle robotic design — SolidWorks CAD, 3D printed fabrication, and LIDAR-based obstacle avoidance using ROS and Gazebo on Jetson Nano. Managed mechanical, electrical, and software subsystem integration end-to-end.</p>
+      <div class="tag-row">
+        <span class="tag">ROS</span>
+        <span class="tag">Gazebo</span>
+        <span class="tag">Jetson Nano</span>
+        <span class="tag">LIDAR</span>
+        <span class="tag">3D printing</span>
+      </div>
+    </div>
+
+    <!-- Dial Table -->
+    <div class="project-card half">
+      <div class="project-category">Automation · PLC</div>
+      <h3 class="project-title">Dial Table Automation</h3>
+      <p class="project-org">Conestoga College</p>
+      <p class="project-desc">Designed and commissioned a fully automated dial table. Programmed PLC logic and HMI applications, developed machine functional specs. Passed Site Acceptance Test with 85% uptime in a 30-minute runtime.</p>
+      <div class="tag-row">
+        <span class="tag">PLC</span>
+        <span class="tag">HMI</span>
+        <span class="tag">Commissioning</span>
+        <span class="tag">Automation Studio</span>
+      </div>
+    </div>
+
+    <!-- Skyjack -->
+    <div class="project-card half">
+      <div class="project-category">Structural Design · Hydraulics</div>
+      <h3 class="project-title">Scissor Lift Platform</h3>
+      <p class="project-org">Skyjack Inc. · Co-op</p>
+      <p class="project-desc">Designed a scissor lift platform to ANSI A92 in SolidWorks. Standardized a shared platform across three rough terrain models. Engineered hydraulic circuits in Automation Studio with full system simulation and validation.</p>
+      <div class="tag-row">
+        <span class="tag">SolidWorks</span>
+        <span class="tag">ANSI A92</span>
+        <span class="tag">Hydraulics</span>
+        <span class="tag">Tolerance analysis</span>
+      </div>
+    </div>
+
+    <!-- Sodium Silicate Plant -->
+    <div class="project-card half">
+      <div class="project-category">Plant Design · Pneumatics</div>
+      <h3 class="project-title">Sodium Silicate Manufacturing Plant</h3>
+      <p class="project-org">Presimex Engineering</p>
+      <p class="project-desc">Designed full plant layout using Space Allocation methodology. Developed automated batch mixing system with load cell integration, engineered pneumatic hopper gate controls, and produced complete 2D/3D CAD documentation.</p>
+      <div class="tag-row">
+        <span class="tag">AutoCAD</span>
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Pneumatics</span>
+        <span class="tag">Plant layout</span>
+        <span class="tag">DFM</span>
+      </div>
+    </div>
+
+    <!-- SPT Hammer -->
+    <div class="project-card half">
+      <div class="project-category">Hydraulics · Commissioning</div>
+      <h3 class="project-title">Hydraulic SPT Hammer & Drilling Rig</h3>
+      <p class="project-org">Presimex Engineering</p>
+      <p class="project-desc">Designed an Automatic SPT Hammer integrated with a diesel-powered hydraulic drilling rig. Developed 3D models, hydraulic circuit layouts, supported system commissioning under real operating conditions, and delivered on-site operator training.</p>
+      <div class="tag-row">
+        <span class="tag">Hydraulics</span>
+        <span class="tag">SolidWorks</span>
+        <span class="tag">Commissioning</span>
+        <span class="tag">Root-cause analysis</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-name">CAD & Modeling</div>
+      <div class="skill-items">SolidWorks · AutoCAD · Fusion 360 · GD&T · Tolerance analysis · Fabrication drawings · 3D modeling</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Robotics</div>
+      <div class="skill-items">ROS · Gazebo · Fanuc · ABB · KUKA · Motoman · Jetson Nano · Arduino · Raspberry Pi</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Rapid Prototyping</div>
+      <div class="skill-items">3D printing · Prusa Slicer · FDM · CNC concepts · Iterative design · DFM · Physical validation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Hydraulics & Pneumatics</div>
+      <div class="skill-items">Circuit design · Automation Studio · Commissioning · Calibration · Troubleshooting · System validation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Automation & Controls</div>
+      <div class="skill-items">PLC programming · HMI design · Process control · Robot programming · Visual Studio (VB)</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Documentation</div>
+      <div class="skill-items">BOMs · Fabrication drawings · Assembly instructions · Test reports · Revision history · Vendor docs</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Testing & Inspection</div>
+      <div class="skill-items">Acceptance testing · Functional validation · Precision measurement · Calibration · Root-cause analysis</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-name">Safety & Standards</div>
+      <div class="skill-items">LOTO · ESD protocols · WHMIS · 5S · Kaizen · ANSI A92 · Confined space · 6S</div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <h3 class="exp-role">Electronics Technician / Equipment Coordinator</h3>
+        <span class="exp-dates">March 2025 – Present</span>
+      </div>
+      <div class="exp-company">DIGI Canada · Vaughan, ON</div>
+      <ul class="exp-bullets">
+        <li>Assemble and test electro-mechanical equipment from engineering drawings, schematics, and BOMs</li>
+        <li>Operate precision diagnostic instruments — multimeters, oscilloscopes, logic probes — to calibrate equipment to specification</li>
+        <li>Troubleshoot mechanical and electrical faults; execute corrective actions and maintain complete documentation</li>
+        <li>Uphold 6S standards, safe electrical practices, and LOTO procedures throughout all operations</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <h3 class="exp-role">PDP Design Engineering Co-op</h3>
+        <span class="exp-dates">Sept – Dec 2023</span>
+      </div>
+      <div class="exp-company">Skyjack Inc. · Guelph, ON</div>
+      <ul class="exp-bullets">
+        <li>Designed structural assemblies and hydraulic circuits for scissor lift platforms in SolidWorks and Automation Studio</li>
+        <li>Managed tolerance stack-up; generated BOMs, fabrication drawings, and vendor-ready documentation</li>
+        <li>Coordinated with engineering and manufacturing teams on specifications and design updates</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <h3 class="exp-role">Team Member / Industrial Cleaner</h3>
+        <span class="exp-dates">May 2023 – Feb 2025</span>
+      </div>
+      <div class="exp-company">Robinson Solutions — Toyota Manufacturing Canada · Cambridge, ON</div>
+      <ul class="exp-bullets">
+        <li>Worked on the floor of a high-volume automotive manufacturing facility with direct exposure to robotic cells and automated assembly systems</li>
+        <li>Conducted LOTO procedures; championed 5S and Kaizen improvement initiatives</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <h3 class="exp-role">Junior Mechanical Engineer</h3>
+        <span class="exp-dates">June – Nov 2022</span>
+      </div>
+      <div class="exp-company">Presimex Engineering · Mehsana, India</div>
+      <ul class="exp-bullets">
+        <li>Designed and commissioned hydraulic and pneumatic systems for 5+ custom industrial machines</li>
+        <li>Created full plant layout, 2D/3D CAD models, BOMs, and fabrication documentation</li>
+        <li>Ran acceptance testing and performance validation; delivered on-site operator training</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2023 – 2024</div>
+      <div class="edu-degree">Post-Graduate Diploma — Robotics & Industrial Automation</div>
+      <div class="edu-school">Conestoga College · Cambridge, ON</div>
+      <div class="edu-courses">Advanced PLC Programming · HMI Design · Robot Programming (Fanuc, ABB, Motoman, KUKA) · Process Control · Electrical Design · SolidWorks · AutoCAD</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2018 – 2022</div>
+      <div class="edu-degree">Bachelor of Engineering — Mechanical Engineering</div>
+      <div class="edu-school">BVM Engineering College · Anand, India</div>
+      <div class="edu-courses">Mechanical Design · Kinematics & Dynamics · Manufacturing Processes · CAD & FEA · Fluid Mechanics · Thermodynamics · Hydraulics & Pneumatics · GD&T</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <h2 class="contact-title">Let's build<br><em>something</em></h2>
+    <p class="contact-subtitle">Open to full-time roles in mechanical engineering, robotics, and automation. Based in Brampton, ON — open to relocation.</p>
+    <a class="contact-btn" href="mailto:parthpanchal5247@gmail.com">Send me an email</a>
+    <div class="contact-links">
+      <a href="tel:+14375575247">+1 (437) 557-5247</a>
+      <a href="https://linkedin.com/in/parth0508" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Parth Panchal · Brampton, ON · Built with care</p>
+</footer>
+
+</body>
+</html>
